@@ -43,9 +43,10 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 	};
 
 	useEffect(() => {
+		if (!isOpen) return;
+
 		const handleOutsideClick = (event: MouseEvent) => {
 			if (
-				isOpen &&
 				asideRef.current &&
 				!asideRef.current.contains(event.target as Node)
 			) {
